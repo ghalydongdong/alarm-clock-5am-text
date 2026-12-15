@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""The 5 A.M. Alarm Clock Text-Off — original make.fun entry (55 chars, gate <= 140)."""
-import os
+"""Alarm clock text at 5 AM."""
+from pathlib import Path
 
-ENTRY = 'I woke you at 5 AM because your dreams were unionizing.'
+TEXT = "I woke you at 5 AM because your dreams were unionizing."
 
 
-def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(ENTRY)
+# Ends with a period, under the 140-character gate.
+def emit() -> None:
+    out = Path("/output/entry.txt")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(TEXT, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    emit()
